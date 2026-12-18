@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Frontend 2.0</title>
+</head>
+<body>
+<h2>Работа с данными</h2>
+<input type="text" id="dataInput" placeholder="Введите текст">
+<button onclick="sendData()">Отправить</button>
+<p id="sendResult"></p>
+<br>
+<input type="text" id="resultField" placeholder="Здесь появятся данные" readonly>
+<button onclick="getData()">Получить данные</button>
+
+<script>
+  function sendData() {
+    const data = document.getElementById("dataInput").value;
+    fetch("/api/data", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: data
+    })
+    .then(r => r.text())
+    .then(result => { document.getElementById("sendResult").textContent = result; })
+    .catch(e => { document.getElementById("sendResult").textContent = "Ошибка: " + e; });
+  }
+
+  function getData() {
+    fetch("/api/data")
+      .then(r => r.text())
+      .then(result => { document.getElementById("resultField").value = result; })
+      .catch(e => { document.getElementById("resultField").value = "Ошибка: " + e; });
+  }
+</script>
+</body>
+</html>
